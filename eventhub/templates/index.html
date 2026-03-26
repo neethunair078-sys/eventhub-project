@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | EventHub</title>
+   
+    <link rel="stylesheet" href="{% static 'css/nav.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+     <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="nav-header text-center">
+      <div class="nav-left">
+        <h2 class="m-0">
+          <a href="/" class="no-decoration">EventHub</a>
+        </h2>
+      </div>
+
+      <div class="nav-right">
+      {% if user.is_authenticated %}
+        <a class="btn btn-secondary no-decoration" href="/create-event/">Create Event</a>
+        {% if user.is_superuser %}
+          <a class="btn btn-primary no-decoration" href="/admin-dashbaord/">Dashboard</a>
+        {% else %}
+          <a class="btn btn-primary no-decoration" href="/dashboard/">Dashboard</a>
+        {% endif %}
+        <a class="btn btn-secondary no-decoration" href="/login/">Sign Out</a>
+      {% else %}
+        <a class="btn btn-primary no-decoration" href="/login/">Sign In</a>
+      {% endif %}
+      </div>
+    </nav>
+
+    <!-- hero section -->
+
+    <section class="hero-container">
+      <img
+        src="{% static 'images/hero-banner.jpeg' %}"
+        alt="EventHub banner image"
+        width="100%"
+        class="hero-banner"
+      />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="m-0">Discover & Attend Amazing Tech Events</h1>
+        <p>
+          Find conferences, workshops, meetups, and networking events in your
+          area
+        </p>
+
+        <div class="hero-button">
+          <a href="#" class="btn btn-primary no-decoration">Browse Events</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event section -->
+    <section class="container event-container m-0" id="events">
+      <div class="event-header">
+        <h2 class="m-0">Upcoming Events</h2>
+
+        <div class="event-filter">
+
+  <a href="/" 
+     class="events-filter-item {% if not selected_type %}events-filter-item-active{% endif %}">
+     All
+  </a>
+
+  <a href="/?type=Conference" 
+     class="events-filter-item {% if selected_type == 'Conference' %}events-filter-item-active{% endif %}">
+     Conference
+  </a>
+
+  <a href="/?type=Workshop" 
+     class="events-filter-item {% if selected_type == 'Workshop' %}events-filter-item-active{% endif %}">
+     Workshop
+  </a>
+
+  <a href="/?type=Meetup" 
+     class="events-filter-item {% if selected_type == 'Meetup' %}events-filter-item-active{% endif %}">
+     Meetup
+  </a>
+
+  <a href="/?type=Networking" 
+     class="events-filter-item {% if selected_type == 'Networking' %}events-filter-item-active{% endif %}">
+     Networking
+  </a>
+
+</div>
+      </div>
+
+      <div class="event-grid">
+        <!-- Card 1 -->
+        {% for event in events  %}
+
+        <a href="/event-details/{{event.id}}" class="event-card">
+          <div class="event-card-image">
+           {% if event.eventimage %}
+               <img src="{{event.eventimage.url}}" alt="{{event.title}}">
+            {% else %}
+            <img
+              src="{% static 'images/conference.jpeg' %}"
+              alt="Conference event card image"
+            />
+           {% endif %}
+            <span class="event-type-badge">{{ event.event_type }}</span>
+          </div>
+
+          <div class="event-card-content">
+            <h3 class="event-card-title m-0">{{ event.title }}</h3>
+            <p class="event-card-description">
+              {{ event.description|truncatewords:18 }}
+            </p>
+
+            <div class="event-card-meta">
+              <span>📅 {{event.date}}</span>
+              <span>📍{{ event.location }}</span>
+            </div>
+          </div>
+        </a>
+
+        {% empty %}
+
+        <p>No events found </p>
+
+        {% endfor %}
+
+        <!-- Card 2 -->
+
+        {% comment %} <a href="/event-details" class="event-card">
+          <div class="event-card-image">
+            <img src="{% static 'images/meetups.jpeg' %}" alt="Meetups Event card image" />
+            <span class="event-type-badge">Meetups</span>
+          </div>
+
+          <div class="event-card-content">
+            <h3 class="event-card-title m-0">Tech Community Meetup</h3>
+            <p class="event-card-description">
+              Join like-minded developers and tech enthusiasts for networking,
+              discussions, and knowledge sharing.
+            </p>
+
+            <div class="event-card-meta">
+              <span>📅 May 20, 2026</span>
+              <span>📍Kochi</span>
+            </div>
+          </div>
+        </a> {% endcomment %}
+      </div>
+    </section>
+
+    <footer>
+        <p>@2026 EventHub. All right reserved.</p>
+    </footer>
+  </body>
+</html>

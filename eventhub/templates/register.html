@@ -1,0 +1,81 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up | EventHub</title>
+    <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/nav.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/register.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <nav class="nav-header text-center">
+      <div class="nav-left">
+        <h2 class="m-0">EventHub</h2>
+      </div>
+
+      <div class="nav-right">
+        <a class="btn-text no-decoration" href="/">Browse Events</a>
+        <a class="btn btn-secondary no-decoration" href="/login">Sign In</a>
+      </div>
+    </nav>
+
+    <main class="signup-container">
+      <section class="signup-card-container">
+        <div class="signup-card">
+          <h2 class="create-account">Create Account</h2>
+          <p class="sub-title">Join EventHub</p>
+
+          <form method="POST" action="/register/" class="register-form">
+          {% csrf_token %}
+            <div class="mb-10">
+              <label for="fullname">Full Name</label><br />
+              <input
+                type="text"
+                name="fullname"
+                id="fullname"
+                placeholder="Enter your name"
+              />
+            </div>
+
+            <div class="mb-10">
+              <label for="email">Email</label><br />
+              <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="Enter your email"
+              />
+            </div>
+
+            <div class="mb-10">
+              <label for="password">Password</label><br />
+              <input
+                type="password"
+                name="password"
+                id="password"
+                placeholder="Min 6 charachers"
+                min="6"
+              />
+            </div>
+
+            <button type="submit" class="btn-create mt-10">
+              Create Account
+            </button>
+
+            <p class="text-center">
+              Already have an account?
+              <a class="login-dir no-decoration" href="/login">Sign In</a>
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- <footer class="text-center">
+        <p>@2026 EventHub. All rights reserved.</p>
+    </footer> -->
+  </body>
+</html>

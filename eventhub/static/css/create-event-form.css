@@ -1,0 +1,62 @@
+/* .create-event-container {
+  margin: 0 auto;
+  margin-top: 70px;
+  max-width: 800px;
+  padding: 3rem 2rem;
+} */
+
+/* .create-event-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.create-event-header-title p {
+  color: #6b7280;
+  font-size: 14px;
+} */
+
+
+/* .create-event-container {
+  margin-top: 70px;
+} */
+
+/* .create-event-form {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  margin-top: 10px;
+} */
+
+/* .create-event-title {
+  border-bottom: 1px solid #ddd;
+  padding: 1rem;
+  font-size: 14px;
+} */
+
+.create-event-form-inner {
+  padding: 1rem;
+}
+
+.create-event-input-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(auto, auto));
+  gap: 10px;
+}
+/* 
+.create-event-input input,
+.create-event-input select {
+  width: 100%;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 10px;
+} */
+
+/* .create-event-input label {
+  margin-bottom: 10px;
+  font-size: 14px;
+} */
+
+.create-event-btn-group {
+  text-align: right;
+}

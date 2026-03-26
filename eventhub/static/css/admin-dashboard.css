@@ -1,0 +1,32 @@
+.admin-grid-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.admin-grid-card {
+    display: flex;
+    flex-basis: calc(25% - 15px); /* calculating width for 4 cards equally (100% / 4) and 15px gap */
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.admin-grid-card-icon {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 10px;
+    background-color: #d7f6e5;
+    border-radius: 6px;
+}
+
+.admin-grid-card-content {
+    margin-left: 10px;
+}
+.admin-grid-card-content p {
+    font-size: 12px;
+    color: #6b7280;
+    padding-bottom: 10px;
+}

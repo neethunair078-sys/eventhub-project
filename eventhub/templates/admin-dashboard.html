@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | EventHub</title>
+    <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/nav.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/admin-dashboard.css' %}" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="nav-header admin-nav-header text-center">
+      <div class="nav-left">
+        <h2 class="m-0">EventHub</h2>
+      </div>
+
+      <div class="nav-right">
+        <a href="/" class="admin-view-site no-decoration">View Site</a>
+        <span class="admin-profile">{{user.first_name}}</span>
+        <a class="btn btn-white-bg no-decoration" href="/login">Sign Out</a>
+      </div>
+    </nav>
+
+    <!-- Dashboard table -->
+
+    <section class="container user-dashboard-container">
+      <div class="header-grid user-dashboard-header">
+        <div class="header-grid-title user-dashboard-header-title">
+          <h2 class="m-0">Admin Dashboard</h2>
+          <p>Manage all events and users</p>
+        </div>
+
+        <div>
+          <a href="/create-event" class="btn btn-primary no-decoration">+ Create Event</a>
+        </div>
+      </div>
+
+      <div class="admin-grid-container">
+        <!--  -->
+        <div class="admin-grid-card">
+          <div class="admin-grid-card-icon">
+            📅
+          </div>
+
+          <div class="admin-grid-card-content">
+            <p class="m-0">Total Evenets</p>
+            <h3 class="m-0">8</h3>
+          </div>
+        </div>
+
+        <!--  -->
+        <div class="admin-grid-card">
+          <div class="admin-grid-card-icon">
+            🕑
+          </div>
+
+          <div class="admin-grid-card-content">
+            <p class="m-0">Upcoming</p>
+            <h3 class="m-0">0</h3>
+          </div>
+        </div>
+
+        <!--  -->
+        <div class="admin-grid-card">
+          <div class="admin-grid-card-icon">
+            👥
+          </div>
+
+          <div class="admin-grid-card-content">
+            <p class="m-0">users</p>
+            <h3 class="m-0">8</h3>
+          </div>
+        </div>
+
+        <!--  -->
+
+        <div class="admin-grid-card">
+          <div class="admin-grid-card-icon">
+            🕒
+          </div>
+
+          <div class="admin-grid-card-content">
+            <p class="m-0">Completed</p>
+            <h3 class="m-0">8</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- All events table -->
+      <div class="card-container user-dashboard-table">
+        <div class="card-container-title user-dashboard-table-title">
+          <h3 class="m-0">All Events</h3>
+        </div>
+
+        <div class="table-container user-dashboard-table-inner">
+          <table cellspan="0" cellspacing="0">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Created By</th>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>AI Conference Summit</td>
+                <td>example@gmail.com</td>
+                <td>Feb 20, 2026</td>
+                <td>Kaloor</td>
+                <td>Conference</td>
+                <td><span class="status-completed">Completed</span></td>
+                <td>
+                  <a href="/event-details" class="btn-table btn-table-view no-decoration">View</a>
+                  <a
+                    href="/edit-event"
+                    class="btn-table btn-table-edit no-decoration"
+                    >Edit</a
+                  >
+                  <button class="btn-table btn-table-delete">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
+      <!-- Registered user table -->
+      <div class="card-container user-dashboard-table">
+        <div class="card-container-title user-dashboard-table-title">
+          <h3 class="m-0">Registered Users</h3>
+        </div>
+
+        <div class="table-container user-dashboard-table-inner">
+          <table cellspan="0" cellspacing="0">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Events Created</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Neethu Nair</td>
+                <td>example@gmail.com</td>
+                <td>4</td>
+                <td>Jan 13, 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

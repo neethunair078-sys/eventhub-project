@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log In | EventHub</title>
+    <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/nav.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/register.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <nav class="nav-header text-center">
+        <div class="nav-left">
+          <h2 class="m-0">EventHub</h2>
+        </div>
+
+        <div class="nav-right">
+          <a class="btn-text no-decoration" href="/">Browse Events</a>
+          <a class="btn btn-secondary no-decoration" href="/register"
+            >Sign In</a
+          >
+        </div>
+      </nav>
+
+      <main class="signup-container">
+        <section class="signup-card-container">
+          <div class="signup-card">
+            <h2 class="create-account">Login</h2>
+
+            <form method="POST" action="/login/" class="register-form">
+              {% csrf_token %}
+              <div class="mb-10">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  placeholder="Enter your email"
+                />
+              </div>
+
+              <div class="mb-10">
+                <label for="password">Password</label>
+                <input
+                  type="password"
+                  name="password"
+                  id="password"
+                  placeholder="Enter your password"
+                />
+              </div>
+
+              <button type="submit" class="btn-create mt-10">Log In</button>
+
+              <p class="text-center">
+                Don't have an account?
+                <a class="login-dir no-decoration" href="/register">Sign up</a>
+                here
+              </p>
+            </form>
+          </div>
+        </section>
+      </main>
+      <!-- <footer class="text-center">
+        <p>@2026 EventHub. All rights reserved.</p>
+    </footer> -->
+    </div>
+  </body>
+</html>

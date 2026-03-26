@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event details | EventHub</title>
+  
+  <link rel="stylesheet" href="{% static 'css/nav.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/event-details.css' %}"> 
+  <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="nav-header text-center">
+    <div class="nav-left">
+      <h2 class="m-0">
+        <a href="/" class="no-decoration">EventHub</a>
+      </h2>
+    </div>
+
+      <div class="nav-right">
+      {% if user.is_authenticated %}
+        <a class="btn btn-secondary no-decoration" href="/create-event/">Create Event</a>
+        {% if user.is_superuser %}
+          <a class="btn btn-primary no-decoration" href="/admin-dashbaord/">Dashboard</a>
+        {% else %}
+          <a class="btn btn-primary no-decoration" href="/dashboard/">Dashboard</a>
+        {% endif %}
+        <a class="btn btn-secondary no-decoration" href="/login/">Sign Out</a>
+      {% else %}
+        <a class="btn btn-primary no-decoration" href="/login/">Sign In</a>
+      {% endif %}
+      </div>
+  </nav>
+
+  <!-- Hero section -->
+  <section class="hero-container">
+    {% if event.eventimage %}
+      <img src="{{event.eventimage.url}}" alt="EventHub banner image" width="100%" class="hero-banner" />
+    {% else %}
+      <img src="{% static 'images/hero-banner.jpeg' %}" alt="EventHub banner image" width="100%" class="hero-banner" />
+    {% endif %}
+  </section>
+
+  <!-- Event detail section -->
+
+  <section class="container event-details-container m-0">
+    <div class="event-details-card event-details-left">
+      <a href="/" class="breadcurmbs">Back to Events</a>
+      <h1>{{event.title}}</h1>
+      <p>
+        📅 {{event.date}} &nbsp; 🕒 {{event.time}} &nbsp; 📍 {{event.location}}
+
+      </p>
+      <p>{{event.description}}</p>
+    </div>
+    <div class="event-details-card event-details-right-top">
+      <h3 class="mt-0">Event Details</h3>
+      <hr>
+      <ul class="fa-ul">
+        <li>
+          <span>📅</span>
+          <span>
+            <h4 class="m-0">Date</h4>
+            <p class="m-0">{{event.date}} </p>
+          </span>
+        </li>
+        <li>
+          <span>🕒</span>
+          <span>
+            <h4 class="m-0">Time</h4>
+            <p class="m-0">{{event.time}} </p>
+          </span>
+        </li>
+
+        <li>
+          <span>📍</span>
+          <span>
+            <h4 class="m-0">Location</h4>
+            <p class="m-0">{{event.location}}</p>
+          </span>
+        </li>
+
+        <li>
+          <span>📱</span>
+          <span>
+            <h4 class="m-0">Contact</h4>
+            <p class="m-0">{{event.contact}} </p>
+          </span>
+        </li>
+
+        <li>
+          <span>👥</span>
+          <span>
+            <h4 class="m-0">Attendees</h4>
+            <p class="m-0">500+ Expected</p>
+          </span>
+        </li>
+      </ul>
+    </div>
+    <div class="event-details-card event-details-right-bottom">
+      <h3 class="mt-0">Organizer</h3>
+      <hr>
+      <ul>
+        <li>{{event.created_by.email}}</li>
+      </ul>
+    </div>
+  </section>
+  <footer>
+        <p>@2026 EventHub. All right reserved.</p>
+    </footer>
+</body>
+
+</html>

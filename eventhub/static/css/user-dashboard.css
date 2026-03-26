@@ -1,0 +1,9 @@
+/* .user-dashboard-container {
+  margin-top: 70px;
+} */
+
+.user-dashboard-table-title {
+  border-bottom: 1px solid #ddd;
+  padding: 1rem;
+  font-size: 14px;
+}

@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | EventHub</title>
+    <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/nav.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/user-dashboard.css' %}" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="nav-header text-center">
+      <div class="nav-left">
+        <h2 class="m-0">
+          <a href="/" class="no-decoration">EventHub</a>
+        </h2>
+      </div>
+
+        <div class="nav-right">
+      {% if user.is_authenticated %}
+        <a class="btn btn-secondary no-decoration" href="/create-event/">Create Event</a>
+        {% if user.is_superuser %}
+          <a class="btn btn-primary no-decoration" href="/admin-dashbaord/">Dashboard</a>
+        {% else %}
+          <a class="btn btn-primary no-decoration" href="/dashboard/">Dashboard</a>
+        {% endif %}
+        <a class="btn btn-secondary no-decoration" href="/login/">Sign Out</a>
+      {% else %}
+        <a class="btn btn-primary no-decoration" href="/login/">Sign In</a>
+      {% endif %}
+      </div>
+    </nav>
+
+    <!-- Dashboard table -->
+
+    <section class="container user-dashboard-container">
+      <div class="header-grid user-dashboard-header">
+        <div class="header-grid-title user-dashboard-header-title">
+          <h2 class="m-0">My Dashboard</h2>
+          <p>Welcome back, Neethu🤚</p>
+        </div>
+
+        <div>
+          <input
+            type="search"
+            name="search"
+            placeholder="Search"
+            class="searchbar"
+          />
+          <a href="/create-event" class="btn btn-primary no-decoration">+ Create Event</a>
+        </div>
+      </div>
+
+      <div class="card-container user-dashboard-table">
+        <div class="card-container-title user-dashboard-table-title">
+          <h3 class="m-0">My Events</h3>
+        </div>
+
+        <div class="table-container user-dashboard-table-inner">
+          <table cellspan="0" cellspacing="0">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+            {% for event in events %}
+              <tr>
+                <td>{{event.title}}</td>
+                <td>{{event.date}}</td>
+                <td>{{event.location}}</td>
+                <td>
+                  <span class="status-completed">{{event.status}}</span>
+                </td>
+                <td>
+                  {% comment %} <a href="{% url 'edit-event' event.id %}" class="btn-table btn-table-edit no-decoration">Edit</a> {% endcomment %}
+                  <button onclick="confirmEdit({{event.id}})" class="btn-table btn-table-edit">Edit</button>
+                  <form method="POST" action="{% url 'delete-event' event.id %}" style="display: inline">
+                  {% csrf_token %}
+                  <button type="submit" class="btn-table btn-table-delete">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      function confirmDelete(id) {
+        window.location.href=`/delete-event/${id}`
+      }
+
+      function confirmEdit(id) {
+        window.location.href=`/edit-event/${id}`
+      }
+    </script>
+  </body>
+</html>
